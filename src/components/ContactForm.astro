@@ -1,0 +1,58 @@
+---
+const recipient = import.meta.env.PUBLIC_TOURISM_EMAIL ?? "";
+---
+
+<form class="contact-form" id="contact-form" data-recipient={recipient}>
+	<div class="form-field">
+		<label for="visitor-name">Your name</label>
+		<input id="visitor-name" name="name" autocomplete="name" required />
+	</div>
+	<div class="form-field">
+		<label for="visitor-email">Email address</label>
+		<input id="visitor-email" name="email" type="email" autocomplete="email" required />
+	</div>
+	<div class="form-field">
+		<label for="visitor-topic">What can we help with?</label>
+		<select id="visitor-topic" name="topic" required>
+			<option value="" selected disabled>Choose a topic</option>
+			<option>Landmarks and heritage sites</option>
+			<option>Festivals and events</option>
+			<option>Transport and accommodation</option>
+			<option>Visitor feedback</option>
+			<option>Other inquiry</option>
+		</select>
+	</div>
+	<div class="form-field">
+		<label for="visitor-message">Message</label>
+		<textarea id="visitor-message" name="message" rows="5" required></textarea>
+	</div>
+	<button class="button-primary" type="submit">Prepare inquiry <span aria-hidden="true">↗</span></button>
+	<p class="form-status" id="form-status" role="status" aria-live="polite">
+		This form opens your email app after the tourism desk contact is configured.
+	</p>
+</form>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>("#contact-form");
+	const status = document.querySelector<HTMLElement>("#form-status");
+
+	form?.addEventListener("submit", (event) => {
+		event.preventDefault();
+		if (!form.reportValidity() || !status) return;
+
+		const recipient = form.dataset.recipient;
+		if (!recipient) {
+			status.textContent =
+				"Your message has not been sent: the tourism desk email is not configured yet.";
+			return;
+		}
+
+		const values = new FormData(form);
+		const subject = encodeURIComponent(`Dapitan visitor inquiry: ${values.get("topic")}`);
+		const body = encodeURIComponent(
+			`Name: ${values.get("name")}\nEmail: ${values.get("email")}\nTopic: ${values.get("topic")}\n\n${values.get("message")}`,
+		);
+		window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+		status.textContent = "Your email app is opening with your inquiry. Send the message there to complete it.";
+	});
+</script>

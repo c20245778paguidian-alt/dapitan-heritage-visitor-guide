@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import FestivalCard from "../components/FestivalCard.astro";
+import { festivals } from "../data/festivals";
+---
+
+<BaseLayout
+	title="Festivals & Cultural Calendar | Dapitan Guide"
+	description="Discover Dapitan's Kinabayo Festival and annual cultural and historical commemorations."
+>
+	<main class="w-full">
+		<PageHeader
+			eyebrow="Culture & calendar"
+			title="Gather for Dapitan’s traditions."
+			description="The city’s celebrations bring together faith, history, and community. Dates and programs can change; confirm details with local organizers."
+		/>
+		<Section
+			eyebrow="Annual events"
+			title="A calendar rooted in place"
+			description="These recurring observances are a starting point for planning. Check current schedules before booking."
+			className="festival-section"
+		>
+			<div class="card-grid">
+				{festivals.map((festival) => <FestivalCard festival={festival} />)}
+			</div>
+		</Section>
+
+		<Section
+			eyebrow="Travel thoughtfully"
+			title="Visitor etiquette & travel tips"
+			description="A little preparation helps keep heritage places welcoming for residents and visitors alike."
+			className="catalog-section"
+		>
+			<div class="info-grid">
+				<article class="info-card">
+					<h3>Respect sacred places</h3>
+					<p>Dress appropriately in churches and memorial spaces, follow posted guidance, and ask before photographing ceremonies or people.</p>
+				</article>
+				<article class="info-card">
+					<h3>Care for heritage sites</h3>
+					<p>Stay on marked paths, do not touch or remove historic materials, and follow staff instructions at shrines and protected landscapes.</p>
+				</article>
+				<article class="info-card">
+					<h3>Plan with the weather</h3>
+					<p>Bring water and sun protection, check forecasts before island trips, and confirm festival schedules and transport in advance.</p>
+				</article>
+			</div>
+		</Section>
+	</main>
+</BaseLayout>

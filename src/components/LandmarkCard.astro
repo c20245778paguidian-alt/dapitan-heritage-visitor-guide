@@ -1,0 +1,24 @@
+---
+import type { Landmark } from "../data/landmarks";
+
+interface Props {
+	landmark: Landmark;
+}
+
+const { landmark } = Astro.props;
+---
+
+<article class="landmark-card">
+	<div class="card-image">
+		<img src={landmark.image} alt={landmark.alt} loading="lazy" />
+		<span class="card-tag">{landmark.category}</span>
+	</div>
+	<div class="card-content">
+		<h3>{landmark.name}</h3>
+		<p>{landmark.description}</p>
+		<div class="card-footer">
+			<span>{landmark.location}</span>
+			<a href="/visit/">Plan a visit <b aria-hidden="true">↗</b></a>
+		</div>
+	</div>
+</article>

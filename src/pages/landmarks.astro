@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import LandmarkCard from "../components/LandmarkCard.astro";
+import { landmarks } from "../data/landmarks";
+---
+
+<BaseLayout
+	title="Heritage & Landmarks | Dapitan Guide"
+	description="Explore heritage sites, civic landmarks, and natural attractions in Dapitan City."
+>
+	<main class="w-full">
+		<PageHeader
+			eyebrow="Explore Dapitan"
+			title="Heritage, held in place."
+			description="Visit the sites and landscapes that tell Dapitan’s story, from Rizal’s Talisay years to the old town center."
+		/>
+		<Section
+			eyebrow="Heritage & nature"
+			title="Places to know"
+			description="Site access, opening times, and facilities may change. Check with local tourism offices before your visit."
+			className="catalog-section"
+		>
+			<div class="card-grid">
+				{landmarks.map((landmark) => <LandmarkCard landmark={landmark} />)}
+			</div>
+		</Section>
+	</main>
+</BaseLayout>

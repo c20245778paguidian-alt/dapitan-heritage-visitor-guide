@@ -1,0 +1,45 @@
+---
+interface Props {
+	currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+const links = [
+	{ href: "/", label: "Home" },
+	{ href: "/landmarks/", label: "Landmarks" },
+	{ href: "/festivals/", label: "Festivals" },
+	{ href: "/visit/", label: "Visitor Guide" },
+];
+const activePath = currentPath.replace(/\/$/, "") || "/";
+---
+
+<header class="site-header">
+	<a class="brand flex items-center" href="/" aria-label="Dapitan home">
+		<span class="brand-mark" aria-hidden="true">D</span>
+		<span class="brand-copy">
+			<strong>DAPITAN</strong>
+			<small>RIZAL · KINABAYO</small>
+		</span>
+	</a>
+
+	<nav class="desktop-nav" aria-label="Main navigation">
+		{links.map((link) => (
+			<a href={link.href} aria-current={activePath === (link.href.replace(/\/$/, "") || "/") ? "page" : undefined}>
+				{link.label}
+			</a>
+		))}
+	</nav>
+
+	<a class="header-action" href="/visit/">Plan your visit <span aria-hidden="true">↗</span></a>
+
+	<details class="mobile-nav">
+		<summary>Menu</summary>
+		<nav class="mobile-nav-links" aria-label="Mobile navigation">
+			{links.map((link) => (
+				<a href={link.href} aria-current={activePath === (link.href.replace(/\/$/, "") || "/") ? "page" : undefined}>
+					{link.label}
+				</a>
+			))}
+		</nav>
+	</details>
+</header>

@@ -1,43 +1,29 @@
-# Astro Starter Kit: Minimal
+# Dapitan Heritage & Visitor Guide
+
+A four-page cultural heritage, tourism, and festival guide to Dapitan City, Zamboanga del Norte. Built with Astro, Tailwind CSS, and GSAP.
+
+## Routes
+
+- `/` — destination overview and featured landmarks and events
+- `/landmarks/` — heritage sites and natural attractions
+- `/festivals/` — annual events, etiquette, and travel tips
+- `/visit/` — transport and planning information, plus the visitor inquiry form
+
+## Development
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Create a production build with `npm run build`; preview it locally with `npm run preview`.
 
-## 🚀 Project Structure
+## Visitor inquiry form
 
-Inside of your Astro project, you'll see the following folders and files:
+The form opens a message in the visitor’s email app. Configure the verified tourism desk email as `PUBLIC_TOURISM_EMAIL` in a local `.env` file and in the Vercel project’s environment variables before building. Until configured, the form clearly reports that it has not sent the message.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Vercel
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Import the GitHub repository into Vercel and use the default Astro build settings (`npm run build`, output directory `dist`). Set `PUBLIC_TOURISM_EMAIL` in the project’s environment variables before deploying to enable inquiry preparation.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Landmark photos are currently loaded from remote image URLs. Confirm event schedules, opening hours, and visitor access with local offices before travel.

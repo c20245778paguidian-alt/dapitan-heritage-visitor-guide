@@ -1,0 +1,67 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Section from "../components/Section.astro";
+import ContactForm from "../components/ContactForm.astro";
+---
+
+<BaseLayout
+	title="Visitor Guide & Tourism Desk | Dapitan Guide"
+	description="Plan a Dapitan visit with practical transport, seasonal, tourism desk, and visitor inquiry information."
+>
+	<main class="w-full">
+		<PageHeader
+			eyebrow="Visitor guide"
+			title="Plan your time in Dapitan."
+			description="A few practical notes to help you arrive, choose your dates, and make the most of a thoughtful visit."
+		/>
+
+		<Section
+			eyebrow="Before you go"
+			title="Practical visitor information"
+			description="Travel schedules and office availability can change. Confirm current details with transport operators and the city tourism desk."
+			className="catalog-section"
+		>
+			<div class="info-grid">
+				<article class="info-card">
+					<h3>Getting here</h3>
+					<ul>
+						<li>Fly to Dipolog Airport, then continue by road to Dapitan. Confirm local vehicle options and travel time when booking.</li>
+						<li>Intercity buses and vans serve the Dipolog–Dapitan area; check current routes and departure points.</li>
+						<li>For sea travel, check current passenger ferry schedules with the port operator before traveling.</li>
+					</ul>
+				</article>
+				<article class="info-card">
+					<h3>When to visit</h3>
+					<ul>
+						<li>July is the usual Kinabayo Festival season; dates and events vary by annual program.</li>
+						<li>June and December include commemorations connected with José Rizal.</li>
+						<li>Check weather forecasts before outdoor activities and island trips, especially during rainy periods.</li>
+					</ul>
+				</article>
+				<article class="info-card">
+					<h3>Tourism desk</h3>
+					<ul>
+						<li>Typical local government office hours: weekdays, around 8:00 a.m.–5:00 p.m.</li>
+						<li>Hours may differ on holidays and during public events. Confirm before visiting in person.</li>
+						<li>Ask the desk about current site access, local transport, and event schedules.</li>
+					</ul>
+				</article>
+			</div>
+		</Section>
+
+		<Section
+			eyebrow="Tourism inquiry"
+			title="Ask the Dapitan visitor desk"
+			description="Send a question or share feedback about your visit. Your email app will open to prepare the message once the desk contact is configured."
+		>
+			<div class="form-layout">
+				<div class="overview-copy">
+					<p>Use the form to ask about heritage sites, festivals, transport, or visitor information. For urgent, time-sensitive details, please contact the local tourism office directly.</p>
+					<p>To enable sending, set <code>PUBLIC_TOURISM_EMAIL</code> to the verified tourism desk email in your local environment and Vercel project settings.</p>
+				</div>
+				<ContactForm />
+			</div>
+		</Section>
+	</main>
+</BaseLayout>

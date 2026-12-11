@@ -1,16 +1,79 @@
 ---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import LandmarkCard from "../components/LandmarkCard.astro";
+import FestivalCard from "../components/FestivalCard.astro";
+import { landmarks } from "../data/landmarks";
+import { festivals } from "../data/festivals";
+
+const featuredLandmarks = landmarks.filter((landmark) => landmark.featured).slice(0, 3);
+const featuredFestivals = festivals.slice(0, 3);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+	title="Dapitan Guide | Trace Rizal's Story"
+	description="Explore the heritage sites, local culture, festivals, and visitor information of Dapitan City, Zamboanga del Norte."
+>
+	<main class="w-full">
+		<section class="hero">
+			<div class="hero-content">
+				<p class="eyebrow">Dapitan City · Zamboanga del Norte</p>
+				<h1>Trace Rizal’s<br /><em>Dapitan story.</em></h1>
+				<p class="hero-description">
+					Walk the Talisay shrine, explore the city’s historic center, and discover the tradition
+					behind the Kinabayo Festival.
+				</p>
+				<div class="hero-actions">
+					<a class="button-primary" href="/landmarks/">Explore Dapitan <span aria-hidden="true">→</span></a>
+					<a class="button-secondary" href="/visit/">Plan your visit</a>
+				</div>
+			</div>
+		</section>
+
+		<section class="content-section overview" data-reveal>
+			<div>
+				<p class="section-kicker">Destination overview</p>
+				<h2 class="section-title">Four years that shaped a story.</h2>
+			</div>
+			<div class="overview-copy">
+				<p>
+					Dapitan City in Zamboanga del Norte is where José Rizal lived in exile from 1892 to
+					1896. Explore the Talisay shrine, follow traces of his work as a teacher, physician,
+					and builder, then discover the city’s historic center and Kinabayo heritage.
+				</p>
+				<a class="text-link" href="/visit/">Discover Dapitan <span aria-hidden="true">↗</span></a>
+			</div>
+		</section>
+
+		<Section
+			eyebrow="Rizal’s Dapitan"
+			title="Follow the exile, place by place."
+			description="Start with the landscapes and landmarks that connect Dapitan’s living culture to its history."
+			className="featured-section"
+		>
+			<div class="section-heading-row">
+				<a class="text-link" href="/landmarks/">View all landmarks <span aria-hidden="true">↗</span></a>
+			</div>
+			<div class="card-grid">
+				{featuredLandmarks.map((landmark) => <LandmarkCard landmark={landmark} />)}
+			</div>
+		</Section>
+
+		<Section
+			eyebrow="Culture & calendar"
+			title="Celebrate Dapitan throughout the year."
+			description="From Kinabayo festivities to commemorations of Rizal’s life, check local announcements for the latest dates and programs."
+			className="festival-section"
+		>
+			<div class="card-grid">
+				{featuredFestivals.map((festival) => <FestivalCard festival={festival} />)}
+			</div>
+			<a class="outline-button" href="/festivals/">Explore festivals <span aria-hidden="true">→</span></a>
+		</Section>
+
+		<section class="cta-band" data-reveal>
+			<h2>Make room for a story worth discovering.</h2>
+			<a class="button-primary" href="/visit/">Plan your Dapitan visit <span aria-hidden="true">↗</span></a>
+		</section>
+	</main>
+</BaseLayout>
